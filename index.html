@@ -11,21 +11,38 @@
 <link rel="apple-touch-icon" href="rom2027-icon.png.">
 <title>Rom 2027 – Reise-App</title>
 <style>
-:root{--navy:#29415D;--blue:#145DA0;--bg:#F4F6F8;--card:#FFF;--text:#182330;--muted:#607080;--line:#D7DFE6;--soft:#EAF0F5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;line-height:1.45}
-header{background:var(--navy);color:#fff;padding:30px 18px 22px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0003}
-header h1{margin:0;font-size:27px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
-nav{display:flex;gap:7px;overflow:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:94px;z-index:19}
-nav a{flex:0 0 auto;text-decoration:none;background:var(--soft);color:var(--navy);padding:7px 10px;border-radius:20px;font-size:12px;font-weight:700}
-main{max-width:760px;margin:auto;padding:10px 13px 45px}
-.card,.day,.info{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 2px 8px #0000000b}
+:root{--navy:#26394A;--blue:#315D73;--terracotta:#B9654B;--sand:#F5EBDD;--bg:#F6F3EE;--card:#FFFDF9;--text:#26313A;--muted:#68747B;--line:#E6DED3;--soft:#EEF1EF}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:150px}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:20px 18px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}
+header h1{margin:0;font-size:24px;letter-spacing:.2px}header p{margin:3px 0 0;opacity:.85;font-size:13px}
+nav{display:flex;gap:8px;overflow:auto;padding:10px 12px;background:#fffdf9;border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:19;scrollbar-width:none}
+nav a{flex:0 0 auto;text-decoration:none;background:var(--soft);color:var(--navy);padding:8px 12px;border-radius:22px;font-size:12px;font-weight:750}
+main{max-width:760px;margin:auto;padding:12px 13px 45px}
+.card,.day,.info{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 3px 14px #392b1b0a}
 .card h2,.day h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:17px 0 7px}
-.date{font-weight:800;color:var(--blue);font-size:13px}.route{font-weight:650;margin:0 0 10px}.note{color:var(--muted);font-size:14px}
-.actions{display:grid;gap:8px;margin-top:12px}.primary,.secondary,.res{display:block;text-decoration:none;border-radius:11px;padding:12px 13px;font-weight:750;text-align:center}
-.primary{background:var(--blue);color:white}.secondary{background:var(--soft);color:var(--navy)}
+.date{font-weight:800;color:var(--terracotta);font-size:13px}.route{font-weight:650;margin:0 0 10px}.note{color:var(--muted);font-size:14px}
+.actions{display:grid;gap:8px;margin-top:12px}.primary,.secondary,.res{display:block;text-decoration:none;border-radius:12px;padding:12px 13px;font-weight:750;text-align:center}
+.primary{background:var(--navy);color:white}.secondary{background:var(--soft);color:var(--navy)}
 ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);font-size:13px}
-.res{background:#fff;border:1px solid var(--line);color:var(--text);text-align:left;margin:8px 0}.res span{display:block;color:var(--blue);font-size:13px;margin-top:2px}
+.res{background:#fff;border:1px solid var(--line);color:var(--text);text-align:left;margin:8px 0}.res span{display:block;color:var(--terracotta);font-size:13px;margin-top:2px}
+.hero{position:relative;overflow:hidden;border:0;padding:0;background:linear-gradient(135deg,#26394A 0%,#40596A 54%,#A85E49 100%);color:#fff;min-height:260px}
+.hero:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff38;border-radius:50%;right:-75px;top:-95px;box-shadow:0 0 0 22px #ffffff0b,0 0 0 48px #ffffff08}
+.hero:after{content:"ROMA";position:absolute;right:18px;bottom:2px;font-family:Georgia,serif;font-size:clamp(54px,17vw,112px);font-weight:700;letter-spacing:5px;color:#ffffff12;line-height:1}
+.hero-inner{position:relative;z-index:1;padding:25px 21px 22px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:#F4D8C6}
+.hero h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,9vw,49px);line-height:1.05;max-width:440px;margin:10px 0 9px;letter-spacing:-.7px}
+.hero-copy{font-size:14px;color:#F7F1EB;max-width:390px;margin:0 0 17px}
+.hero .hero-cta{display:inline-block;text-decoration:none;background:#F7EBDD;color:#26394A;border-radius:30px;padding:11px 16px;font-size:13px;font-weight:800}
+.trip-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.fact{background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:12px 10px;text-align:center}
+.fact strong{display:block;font-size:16px;color:var(--navy)}.fact span{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.welcome-copy{font-size:14px;color:var(--muted);margin:8px 0 0}
+.quick-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+.quick-link{display:block;text-decoration:none;background:var(--soft);border-radius:13px;padding:13px;color:var(--navy);font-size:13px;font-weight:800}
+.quick-link span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:3px}
+.section-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--terracotta)}
 .small{font-size:12px;color:var(--muted)}footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 20px 30px}
+@media(min-width:560px){.hero-inner{padding:32px 30px}.trip-facts{gap:12px}.fact{padding:15px}.quick-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -34,10 +51,30 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
 <a href="#start">Start</a><a href="#tage">Tage</a><a href="#buchung">Reservieren</a><a href="#reise">An-/Abreise</a>
 </nav>
 <main>
-<section id="start" class="card">
-<h2>Unsere Rom-Reise</h2>
-<p><b>2 Personen · Leonardo Boutique Hotel Rome Termini · Frühstück inklusive</b><br>04.–10. Januar 2027 · entspannte Reise mit kurzen Etappen, Sitzpausen und Zeit zum Ausruhen.</p>
-<p class="small">Wichtig: höchstens 10 km Gehstrecke pro Tag einschließlich Pausen – ausdrücklich eine Obergrenze, kein Ziel. Wege bei Bedarf mit Bus/Taxi abkürzen. Via Appia Antica, Galleria Borghese und Petersdom-Kuppel sind nicht Teil des Programms.</p>
+<section id="start" class="card hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Il nostro viaggio · Januar 2027</div>
+    <h2>Sieben Tage.<br>Eine Stadt.<br>Euer Tempo.</h2>
+    <p class="hero-copy">Rom gemeinsam entdecken – mit schönen Momenten, entspannten Etappen und genügend Zeit zum Genießen.</p>
+    <a class="hero-cta" href="#tage">Unsere Reise entdecken&nbsp; →</a>
+  </div>
+</section>
+<section class="card" aria-label="Reiseüberblick">
+  <div class="section-kicker">Reise auf einen Blick</div>
+  <div class="trip-facts">
+    <div class="fact"><strong>04.–10.</strong><span>Januar 2027</span></div>
+    <div class="fact"><strong>2</strong><span>Reisende</span></div>
+    <div class="fact"><strong>6 Nächte</strong><span>in Rom</span></div>
+  </div>
+  <p><b>Leonardo Boutique Hotel Rome Termini</b><br><span class="small">Frühstück inklusive · gute Ausgangslage am Bahnhof Termini</span></p>
+  <p class="welcome-copy">Diese Reise ist bewusst entspannt geplant: kurze Etappen, Sitzpausen und die Möglichkeit, Wege jederzeit mit Bus oder Taxi abzukürzen.</p>
+  <div class="quick-links">
+    <a class="quick-link" href="#tage">📅 Tagesplan<span>Alle sieben Reisetage</span></a>
+    <a class="quick-link" href="#buchung">🎟️ Tickets<span>Reservierungen öffnen</span></a>
+    <a class="quick-link" href="#reise">✈️ An- &amp; Abreise<span>Flughafen und Hotel</span></a>
+    <a class="quick-link" href="#tage">🗺️ Routen<span>Karten und Wege</span></a>
+  </div>
+  <p class="small" style="margin-top:15px">Hinweis zur Tagesplanung: höchstens 10 km Gehstrecke pro Tag einschließlich Pausen – ausdrücklich eine Obergrenze, kein Ziel. Via Appia Antica, Galleria Borghese und Petersdom-Kuppel sind nicht Teil des Programms.</p>
 </section>
 <section id="tage"><h2>📅 Unsere Tagesrouten</h2>
 <article class="day">
