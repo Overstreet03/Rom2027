@@ -60,6 +60,137 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
 .stop-links a{display:inline-block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 10px;color:var(--navy);font-size:12px;font-weight:700}
 .stop-links a.optional{border-style:dashed;color:var(--muted)}
 
+
+/* Modernes, einheitliches Erscheinungsbild für alle App-Bereiche */
+:root{
+  --navy:#20364B;
+  --blue:#3E6B82;
+  --terracotta:#B96B50;
+  --sand:#F4E8D9;
+  --bg:#EDF1F4;
+  --card:#FFFFFF;
+  --text:#243442;
+  --muted:#667785;
+  --line:#DCE4E9;
+  --soft:#F1F5F7;
+}
+html{
+  background:#EDF1F4;
+  scroll-padding-top:150px;
+}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 8% 8%,rgba(190,207,218,.55),transparent 34rem),
+    radial-gradient(ellipse at 94% 34%,rgba(232,215,199,.48),transparent 32rem),
+    linear-gradient(145deg,#F3F6F8 0%,#E9EEF2 48%,#F5F1EC 100%);
+  background-attachment:fixed;
+  color:var(--text);
+}
+header{
+  background:linear-gradient(115deg,#1D3145 0%,#294A62 62%,#42677A 100%);
+  padding:19px 19px 16px;
+  box-shadow:0 8px 24px rgba(24,44,61,.18);
+}
+header h1{font-size:23px;letter-spacing:.35px}
+header p{color:#E4EDF2;opacity:1}
+nav{
+  background:rgba(255,255,255,.88);
+  border-bottom:1px solid rgba(210,220,227,.9);
+  box-shadow:0 5px 16px rgba(31,52,68,.06);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  padding-top:11px;
+  padding-bottom:11px;
+}
+nav a{
+  background:#EDF2F5;
+  border:1px solid #E1E8ED;
+  transition:background .18s ease,transform .18s ease;
+}
+nav a:active,.day-tile:active,.stop-links a:active{transform:scale(.98)}
+main{padding-top:17px}
+.card,.day,.info,.day-picker{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(216,225,231,.95);
+  border-radius:21px;
+  box-shadow:0 8px 26px rgba(38,57,74,.065),0 1px 3px rgba(38,57,74,.035);
+}
+.card,.day{padding:19px}
+.card h2,.day h2{letter-spacing:-.25px}
+.day{margin-top:17px;margin-bottom:17px}
+.day-picker{padding:19px}
+.day-tile{
+  background:linear-gradient(145deg,#FFFFFF 0%,#F8FAFB 100%);
+  border-color:#E2E9ED;
+  box-shadow:0 2px 7px rgba(38,57,74,.035);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.day-tile:hover{
+  transform:translateY(-2px);
+  border-color:#B8C9D3;
+  box-shadow:0 7px 16px rgba(38,57,74,.08);
+}
+.day-number{
+  background:linear-gradient(145deg,#F7EBDD,#EEDBCB);
+  color:#A85D45;
+}
+.hero{
+  background:
+    radial-gradient(circle at 88% 18%,rgba(255,255,255,.15),transparent 10rem),
+    linear-gradient(128deg,#1E344A 0%,#31566C 56%,#A85F49 100%);
+  box-shadow:0 13px 32px rgba(31,53,71,.18);
+}
+.hero:before{
+  border-color:rgba(255,255,255,.28);
+  box-shadow:0 0 0 22px rgba(255,255,255,.045),0 0 0 48px rgba(255,255,255,.025);
+}
+.fact{
+  background:linear-gradient(145deg,#FFFFFF,#F5F8FA);
+  border-color:#E3E9ED;
+}
+.quick-link{
+  background:linear-gradient(145deg,#F2F6F8,#EAF0F3);
+  border:1px solid #E3EAEF;
+  transition:transform .18s ease,background .18s ease;
+}
+.quick-link:hover{transform:translateY(-2px);background:#E7EFF3}
+.stops{
+  background:linear-gradient(145deg,#F5F8FA,#EEF3F5);
+  border-color:#DFE7EC;
+  border-radius:15px;
+  padding:13px;
+}
+.stop-links a{
+  background:#FFFFFF;
+  border-color:#DCE5EA;
+  box-shadow:0 1px 3px rgba(35,55,72,.04);
+  transition:transform .16s ease,border-color .16s ease;
+}
+.stop-links a:hover{border-color:#9FB5C2;transform:translateY(-1px)}
+.primary{
+  background:linear-gradient(110deg,#223A50,#345B73);
+  box-shadow:0 4px 10px rgba(34,58,80,.14);
+}
+.secondary{
+  background:#EDF3F6;
+  border:1px solid #E0E8ED;
+}
+.res{
+  background:linear-gradient(145deg,#FFFFFF,#F7F9FA);
+  border-color:#E0E7EB;
+  border-radius:14px;
+}
+.info{background:rgba(255,255,255,.82)}
+footer{color:#71808B}
+@media(min-width:760px){
+  main{padding-top:22px}
+  .card,.day,.day-picker{padding:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
