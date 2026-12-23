@@ -228,6 +228,17 @@ footer{color:#71808B}
 .map-panel a{flex:0 0 auto;display:inline-block;text-decoration:none;padding:9px 11px;border-radius:10px;background:#294B63;color:white;font-size:11px;font-weight:800;text-align:center}
 @media(max-width:430px){.map-panel{align-items:stretch;flex-direction:column}.map-panel a{width:100%}}
 
+
+/* Restaurantkarten mit direkten Website- und Kartenlinks */
+.restaurant-list{display:grid;gap:10px;margin:10px 0 4px}
+.restaurant-card{padding:13px 14px;border:1px solid #DCE5EA;border-radius:14px;background:linear-gradient(145deg,#FFFFFF,#F7F9FA)}
+.restaurant-card>b{display:block;color:#29475D;font-size:14px}
+.restaurant-address{display:block;color:#A85F49;font-size:11px;font-weight:750;margin-top:3px}
+.restaurant-card p{font-size:12px;color:#667785;margin:7px 0 10px;line-height:1.45}
+.restaurant-links{display:flex;flex-wrap:wrap;gap:7px}
+.restaurant-links a{display:inline-block;text-decoration:none;background:#EDF3F6;border:1px solid #DCE5EA;border-radius:9px;padding:7px 10px;color:#294B63;font-size:11px;font-weight:800}
+.restaurant-links a:first-child{background:#294B63;color:white;border-color:#294B63}
+
 </style>
 </head>
 <body>
@@ -289,8 +300,10 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Roma%20Termini&destination=Basilica%20Papale%20di%20Santa%20Maria%20Maggiore&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Roma%20Termini&daddr=Basilica%20Papale%20di%20Santa%20Maria%20Maggiore&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>Mercato Centrale</b><br><span>Via Giovanni Giolitti 36</span></li><li><b>Restaurants in Hotelnähe</b><br><span>kurze Wege rund um Via Marghera</span></li></ul>
+      <h3>🍝 Essen in Hotelnähe</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>La Lupa</b><span class="restaurant-address">Via Marghera 37 · nahe eurem Hotel</span><p>Familiengeführte Trattoria mit römischer Küche; praktisch für den Ankunftstag und kurze Wege.</p><div class="restaurant-links"><a href="https://www.laluparistoranteromano.it/en/">Website &amp; Speisekarte</a><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Lupa+Via+Marghera+37+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Alfredo Ristorante e Pizzeria</b><span class="restaurant-address">Via Principe Amedeo 126/A</span><p>Römische Küche und Pizza; laut eigener Website täglich geöffnet, mit veröffentlichten Menüpreisen.</p><div class="restaurant-links"><a href="https://ristorantealfredoroma.com/">Website &amp; Menü</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Alfredo+Ristorante+Via+Principe+Amedeo+126A+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-05-01">
       <div class="date">Di 05.01.</div><h2>Antikes Rom – Forum Romanum</h2>
@@ -305,8 +318,10 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Colosseo&destination=Foro%20Romano&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Colosseo&daddr=Foro%20Romano&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>La Carbonara</b><br><span>Via Panisperna 214</span></li><li><b>Zia Rosetta</b><br><span>Via Urbana 54</span></li><li><b>Analemma</b><br><span>Via Leonina 77</span></li></ul>
+      <h3>🍝 Essen beim antiken Rom</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>La Carbonara</b><span class="restaurant-address">Via Panisperna 214 · Monti</span><p>Historische Osteria mit klassischer römischer Küche. Für eine richtige Mahlzeit; Öffnungszeiten auf der Website prüfen.</p><div class="restaurant-links"><a href="https://www.lacarbonara.it/">Offizielle Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Carbonara+Via+Panisperna+214+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Alle Carrette</b><span class="restaurant-address">Via della Madonna dei Monti 95 · Monti</span><p>Unkomplizierte Pizzeria/Trattoria im Viertel Monti; eine mögliche Alternative nach dem Forum-Besuch.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alle+Carrette+Via+della+Madonna+dei+Monti+95+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-06-01">
       <div class="date">Mi 06.01.</div><h2>Engelsburg – ruhiger Feiertag</h2>
@@ -321,8 +336,10 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Castel%20Sant%E2%80%99Angelo&destination=Ponte%20Sant%E2%80%99Angelo&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Castel%20Sant%E2%80%99Angelo&daddr=Ponte%20Sant%E2%80%99Angelo&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>Cafés rund um die Engelsbrücke</b><br><span>Sitzpause in unmittelbarer Nähe</span></li><li><b>Restaurants im Borgo</b><br><span>Mittagessen ohne weiteres Besichtigungsprogramm</span></li></ul>
+      <h3>🍝 Essen an der Engelsburg</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>La Fraschetta di Castel Sant’Angelo</b><span class="restaurant-address">Via del Banco di Santo Spirito 20</span><p>Rustikale römische Küche mit Pasta-Klassikern; nahe der Engelsburg. Eher lebhaft als besonders ruhig.</p><div class="restaurant-links"><a href="https://www.romaneria.com/">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Fraschetta+di+Castel+Sant+Angelo+Rome">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Osteria Porta Castello</b><span class="restaurant-address">Largo di Porta Castello 28</span><p>Informelle Osteria/Pizzeria in der Nähe; als unkomplizierte Alternative für eine Pause.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Osteria+Porta+Castello+Rome">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-07-01">
       <div class="date">Do 07.01.</div><h2>Vatikanische Museen &amp; Sixtinische Kapelle</h2>
@@ -337,8 +354,10 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Musei%20Vaticani&destination=Basilica%20di%20San%20Pietro&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Musei%20Vaticani&daddr=Basilica%20di%20San%20Pietro&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>Mittagessen im Prati-Viertel</b><br><span>nach dem Museumsbesuch und vor der Rückfahrt</span></li><li><b>Cafés rund um Viale Vaticano</b><br><span>Sitzpause nach Bedarf</span></li></ul>
+      <h3>🍝 Essen nach den Vatikanischen Museen</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>Ristorante Pizzeria Marcantonio</b><span class="restaurant-address">Borgo Pio 146</span><p>Römische Pasta und Pizza; laut Betreiber täglich durchgehend geöffnet, ohne Reservierung. Praktisch für eine Mahlzeit nach dem Museumsbesuch.</p><div class="restaurant-links"><a href="https://ristorantemarcantonio.it/">Offizielle Website &amp; Menü</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Pizzeria+Marcantonio+Borgo+Pio+146+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Museum Restaurant</b><span class="restaurant-address">Via Santamaura 5 · nahe Vatikanische Museen</span><p>Familiengeführtes Restaurant/Pizzeria; kurze Wege vom Museumsviertel. Vor Ort nach Tagesangebot und eventuellen Gedeckkosten fragen.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Museum+Restaurant+Via+Santamaura+5+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-08-01">
       <div class="date">Fr 08.01.</div><h2>Historisches Zentrum &amp; Pantheon innen</h2>
@@ -353,8 +372,11 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Piazza%20del%20Popolo&destination=Piazza%20Navona&waypoints=Fontana%20di%20Trevi%7CPantheon%7CCampo%20de%E2%80%99%20Fiori&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Piazza%20del%20Popolo&daddr=Piazza%20Navona&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>Pane e Salame</b><br><span>Via di Santa Maria in Via 19</span></li><li><b>Two Sizes</b><br><span>Via del Governo Vecchio 88</span></li><li><b>Trattoria Della Stampa</b><br><span>Via dei Maroniti 32</span></li></ul>
+      <h3>🍝 Essen im historischen Zentrum</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>Trattoria Della Stampa</b><span class="restaurant-address">Via dei Maroniti 32 · nahe Trevi-Brunnen</span><p>Kleine Trattoria mit römischen und italienischen Gerichten; gut als Essensstopp nahe der Route. Öffnungszeiten vor dem Besuch prüfen.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Trattoria+della+Stampa+Via+dei+Maroniti+32+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Agrodolce Roma</b><span class="restaurant-address">Via dei Crociferi 25 · nahe Trevi-Brunnen</span><p>Römische Küche und Pasta-Klassiker in kleinerem Lokal; Reservierung kann sinnvoll sein.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ristorante+Agrodolce+Via+dei+Crociferi+25+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Ponte e Parione</b><span class="restaurant-address">Via di Santa Maria dell’Anima 62 · nahe Piazza Navona</span><p>Trattoria/Pizzeria mit römischen Klassikern und Pizza; eine Option am Ende der Route.</p><div class="restaurant-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ponte+e+Parione+Via+di+Santa+Maria+dell+Anima+62+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-09-01">
       <div class="date">Sa 09.01.</div><h2>Jüdisches Viertel &amp; Trastevere</h2>
@@ -369,8 +391,11 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Portico%20d%E2%80%99Ottavia&destination=Piazza%20di%20Santa%20Maria%20in%20Trastevere&waypoints=Piazza%20Mattei%7CIsola%20Tiberina&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Portico%20d%E2%80%99Ottavia&daddr=Piazza%20di%20Santa%20Maria%20in%20Trastevere&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>I Supplì</b><br><span>Via di San Francesco a Ripa 137</span></li><li><b>Da Enzo al 29</b><br><span>Via dei Vascellari 29</span></li><li><b>Cafés an der Piazza Santa Maria in Trastevere</b><br><span>längere Sitzpause</span></li></ul>
+      <h3>🍝 Essen im Jüdischen Viertel &amp; Trastevere</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>Nonna Betta</b><span class="restaurant-address">Via del Portico d’Ottavia 16 · Jüdisches Viertel</span><p>Bekannt für römisch-jüdische Küche, darunter Carciofi alla giudia. Dienstag laut Restaurantführer geschlossen; vorab prüfen.</p><div class="restaurant-links"><a href="https://www.nonnabetta.it/">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Nonna+Betta+Via+del+Portico+d+Ottavia+16+Roma">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Supplì Roma (I Supplì)</b><span class="restaurant-address">Via di San Francesco a Ripa 137 · Trastevere</span><p>Bekannter Imbiss für Supplì und Pizza al taglio. Wichtig: kein Sitzrestaurant – eher für einen kleinen Snack unterwegs.</p><div class="restaurant-links"><a href="https://www.suppliroma.it/">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Suppli+Roma+Via+di+San+Francesco+a+Ripa+137">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>Da Enzo al 29</b><span class="restaurant-address">Via dei Vascellari 29 · Trastevere</span><p>Kleine, beliebte Trattoria mit römischen Klassikern. Keine Reservierungen; häufig lange Wartezeiten – daher nur, wenn ihr euch fit fühlt und Zeit habt.</p><div class="restaurant-links"><a href="https://www.daenzoal29.com/">Offizielle Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Da+Enzo+al+29+Via+dei+Vascellari+29+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 <article class="day" id="tag-10-01">
       <div class="date">So 10.01.</div><h2>Abreise – entspannt zum Flughafen</h2>
@@ -384,8 +409,10 @@ footer{color:#71808B}
         <a class="primary" href="https://www.google.com/maps/dir/?api=1&origin=Leonardo%20Boutique%20Hotel%20Rome%20Termini%2C%20Via%20Marghera%2047%2FA&destination=Roma%20Termini&travelmode=walking">🗺️ Google Maps – Route öffnen</a>
         <a class="secondary" href="https://maps.apple.com/?saddr=Leonardo%20Boutique%20Hotel%20Rome%20Termini%2C%20Via%20Marghera%2047%2FA&daddr=Roma%20Termini&dirflg=w"> Apple Karten – Route</a>
       </div>
-      <h3>🍝 Essen passend zur Route</h3>
-      <ul><li><b>Mercato Centrale</b><br><span>Via Giovanni Giolitti 36</span></li><li><b>Restaurants am Bahnhof Termini</b><br><span>für eine kurze Mahlzeit vor der Abfahrt</span></li></ul>
+      <h3>🍝 Essen vor der Abreise</h3><div class="restaurant-list">
+<div class="restaurant-card"><b>Mercato Centrale Roma</b><span class="restaurant-address">Via Giovanni Giolitti 36 · Termini</span><p>Food-Hall mit mehreren Ständen und unterschiedlichen Angeboten. Praktisch nahe dem Bahnhof; zu Stoßzeiten kann es voll sein und Sitzplätze können knapp werden.</p><div class="restaurant-links"><a href="https://www.mercatocentrale.com/roma/">Website</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Mercato+Centrale+Roma+Via+Giovanni+Giolitti+36">Karte / Weg</a></div></div>
+<div class="restaurant-card"><b>La Lupa</b><span class="restaurant-address">Via Marghera 37 · nahe Hotel und Termini</span><p>Römische Küche und ein Menü zum Festpreis; gut, wenn ihr vor der Abfahrt lieber in Hotelnähe bleibt.</p><div class="restaurant-links"><a href="https://www.laluparistoranteromano.it/en/">Website &amp; Menü</a><a href="https://www.google.com/maps/search/?api=1&amp;query=La+Lupa+Via+Marghera+37+Roma">Karte / Weg</a></div></div>
+</div>
     </article>
 </section>
 <section id="buchung" class="card"><h2>🎟️ Reservierungen</h2>
