@@ -1,1 +1,23 @@
-{"name":"Rom 2027 – Reise-App","short_name":"Rom 2027","start_url":"./index.html","display":"standalone","background_color":"#F4F6F8","theme_color":"#29415D","lang":"de"}
+{
+  "name": "Rom 2027 – Reise-App",
+  "short_name": "Rom 2027",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#29415D",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "./rom2027-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./rom2027-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
