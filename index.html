@@ -43,12 +43,22 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
 .section-kicker{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--terracotta)}
 .small{font-size:12px;color:var(--muted)}footer{text-align:center;font-size:12px;color:var(--muted);padding:8px 20px 30px}
 @media(min-width:560px){.hero-inner{padding:32px 30px}.trip-facts{gap:12px}.fact{padding:15px}.quick-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.day-picker{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:13px 0;box-shadow:0 3px 14px #392b1b0a}
+.day-picker h2{font-size:21px;margin:5px 0 4px}
+.day-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.day-tile{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;text-decoration:none;color:var(--text);min-height:60px}
+.day-number{display:grid;place-items:center;flex:0 0 37px;height:37px;border-radius:11px;background:var(--sand);color:var(--terracotta);font-size:13px;font-weight:850}
+.day-tile-copy{display:grid;gap:2px;min-width:0}.day-tile-copy strong{font-size:13px}.day-tile-copy small{font-size:12px;color:var(--muted)}
+.day-arrow{margin-left:auto;color:var(--terracotta);font-size:24px;line-height:1}
+.day{scroll-margin-top:145px}
+@media(min-width:560px){.day-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
 <header><h1>🇮🇹 Rom 2027</h1><p>04.–10. Januar · Reise-App für unterwegs</p></header>
-<nav>
-<a href="#start">Start</a><a href="#tage">Tage</a><a href="#buchung">Reservieren</a><a href="#reise">An-/Abreise</a>
+<nav aria-label="Hauptnavigation">
+<a href="#start">⌂ Start</a><a href="#tage">📅 Tagesplan</a><a href="#buchung">🎟️ Tickets</a><a href="#reise">✈️ An-/Abreise</a>
 </nav>
 <main>
 <section id="start" class="card hero">
@@ -76,8 +86,23 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
   </div>
   <p class="small" style="margin-top:15px">Hinweis zur Tagesplanung: höchstens 10 km Gehstrecke pro Tag einschließlich Pausen – ausdrücklich eine Obergrenze, kein Ziel. Via Appia Antica, Galleria Borghese und Petersdom-Kuppel sind nicht Teil des Programms.</p>
 </section>
-<section id="tage"><h2>📅 Unsere Tagesrouten</h2>
-<article class="day">
+<section id="tage">
+  <div class="day-picker">
+    <div class="section-kicker">Auf einen Blick</div>
+    <h2>Unsere sieben Reisetage</h2>
+    <p class="note">Wähle einen Tag aus, um direkt zum passenden Programm zu springen.</p>
+    <div class="day-grid">
+      <a class="day-tile" href="#tag-04-01"><span class="day-number">01</span><span class="day-tile-copy"><strong>Mo 04.01.</strong><small>Ankommen</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-05-01"><span class="day-number">02</span><span class="day-tile-copy"><strong>Di 05.01.</strong><small>Antikes Rom</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-06-01"><span class="day-number">03</span><span class="day-tile-copy"><strong>Mi 06.01.</strong><small>Engelsburg</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-07-01"><span class="day-number">04</span><span class="day-tile-copy"><strong>Do 07.01.</strong><small>Vatikan</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-08-01"><span class="day-number">05</span><span class="day-tile-copy"><strong>Fr 08.01.</strong><small>Historisches Zentrum</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-09-01"><span class="day-number">06</span><span class="day-tile-copy"><strong>Sa 09.01.</strong><small>Trastevere</small></span><span class="day-arrow">›</span></a>
+      <a class="day-tile" href="#tag-10-01"><span class="day-number">07</span><span class="day-tile-copy"><strong>So 10.01.</strong><small>Abreise</small></span><span class="day-arrow">›</span></a>
+    </div>
+  </div>
+  <h2>📅 Tagesrouten im Detail</h2>
+<article class="day" id="tag-04-01">
       <div class="date">Mo 04.01.</div><h2>Ankommen &amp; Erholung</h2>
       <p class="route">Flughafen Fiumicino → Roma Termini → Hotel · optional Santa Maria Maggiore</p>
       <p class="note">08:00 Uhr Ankunft in Fiumicino. Leonardo Express bis Roma Termini (ca. 32 Minuten), dann etwa 450 m zum Hotel. Gepäck abgeben, frühstücken und ausruhen. Santa Maria Maggiore am Nachmittag nur bei guter Tagesform; sonst auslassen. Keine Altstadt-Rundtour am Ankunftstag.</p>
@@ -88,7 +113,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>Mercato Centrale</b><br><span>Via Giovanni Giolitti 36</span></li><li><b>Restaurants in Hotelnähe</b><br><span>kurze Wege rund um Via Marghera</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-05-01">
       <div class="date">Di 05.01.</div><h2>Antikes Rom – Forum Romanum</h2>
       <p class="route">Kolosseum (Außenansicht) → Forum Romanum (Innenbesichtigung)</p>
       <p class="note">Mit Metro, Bus oder Taxi zum Kolosseum. Das Kolosseum nur von außen ansehen; anschließend das Forum Romanum als einzigen großen Besichtigungsschwerpunkt besuchen. Palatin, Circus Maximus und Aventin entfallen. Im Forum unebene Wege und Steigungen beachten, regelmäßig sitzen und bei Bedarf früh umkehren. Danach Mittagessen und zurück zum Hotel.</p>
@@ -99,7 +124,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>La Carbonara</b><br><span>Via Panisperna 214</span></li><li><b>Zia Rosetta</b><br><span>Via Urbana 54</span></li><li><b>Analemma</b><br><span>Via Leonina 77</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-06-01">
       <div class="date">Mi 06.01.</div><h2>Engelsburg – ruhiger Feiertag</h2>
       <p class="route">Engelsburg → Engelsbrücke → optional Café</p>
       <p class="note">Mit Bus oder Taxi zur Engelsburg. Die Innenbesichtigung ist der einzige größere Programmpunkt. Wegen Treppen und Rampen das Tempo anpassen. Danach nur bei guter Tagesform über die Engelsbrücke zu einem Café; Piazza Navona ist optional. Die Vatikanischen Museen sind an diesem Feiertag geschlossen.</p>
@@ -110,7 +135,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>Cafés rund um die Engelsbrücke</b><br><span>Sitzpause in unmittelbarer Nähe</span></li><li><b>Restaurants im Borgo</b><br><span>Mittagessen ohne weiteres Besichtigungsprogramm</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-07-01">
       <div class="date">Do 07.01.</div><h2>Vatikanische Museen &amp; Sixtinische Kapelle</h2>
       <p class="route">Vatikanische Museen → Sixtinische Kapelle · Petersdom innen optional</p>
       <p class="note">Einziger großer Besichtigungsschwerpunkt des Tages. Möglichst einen passenden frühen Einlass buchen und mehrere Stunden mit Pausen einplanen. Nicht alle Abteilungen müssen besucht werden. Petersdom innen nur ergänzen, wenn Zugang, Zeit und Tagesform es entspannt zulassen. Die Petersdom-Kuppel ist ausdrücklich ausgeschlossen. Keine zusätzliche Engelsburg oder lange Stadtwanderung.</p>
@@ -121,7 +146,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>Mittagessen im Prati-Viertel</b><br><span>nach dem Museumsbesuch und vor der Rückfahrt</span></li><li><b>Cafés rund um Viale Vaticano</b><br><span>Sitzpause nach Bedarf</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-08-01">
       <div class="date">Fr 08.01.</div><h2>Historisches Zentrum &amp; Pantheon innen</h2>
       <p class="route">Piazza del Popolo → Spanische Treppe (unten) → Trevi-Brunnen → Pantheon (innen) → Piazza Navona → optional Campo de’ Fiori</p>
       <p class="note">Mit ÖPNV oder Taxi zur Piazza del Popolo. In kurzen Etappen weiter; Spanische Treppe nur von unten ansehen und nicht hinaufsteigen. Bei Bedarf zum Trevi-Brunnen mit Bus/Taxi. Das Pantheon ausdrücklich von innen besichtigen. Piazza Navona und Campo de’ Fiori nur bei ausreichender Kraft. Regelmäßige Sitzpausen; Route jederzeit kürzen.</p>
@@ -132,7 +157,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>Pane e Salame</b><br><span>Via di Santa Maria in Via 19</span></li><li><b>Two Sizes</b><br><span>Via del Governo Vecchio 88</span></li><li><b>Trattoria Della Stampa</b><br><span>Via dei Maroniti 32</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-09-01">
       <div class="date">Sa 09.01.</div><h2>Jüdisches Viertel &amp; Trastevere</h2>
       <p class="route">Portico d’Ottavia → Piazza Mattei → optional Tiberinsel → Piazza Santa Maria in Trastevere</p>
       <p class="note">Mit Bus oder Taxi zum Portico d’Ottavia. Das Jüdische Viertel in kurzen Etappen ansehen. Danach nur wenn es sich gut anfühlt über die Tiberinsel nach Trastevere und gemütlich zur Piazza Santa Maria in Trastevere. Längere Mittagspause und Café einplanen. Kopfsteinpflaster beachten; bei Kniebeschwerden zwischen den Vierteln Bus oder Taxi nehmen. Kein Testaccio, Aventin oder Pincio.</p>
@@ -143,7 +168,7 @@ ul{padding-left:20px;margin:7px 0}li{margin:9px 0}li span{color:var(--muted);fon
       <h3>🍝 Essen passend zur Route</h3>
       <ul><li><b>I Supplì</b><br><span>Via di San Francesco a Ripa 137</span></li><li><b>Da Enzo al 29</b><br><span>Via dei Vascellari 29</span></li><li><b>Cafés an der Piazza Santa Maria in Trastevere</b><br><span>längere Sitzpause</span></li></ul>
     </article>
-<article class="day">
+<article class="day" id="tag-10-01">
       <div class="date">So 10.01.</div><h2>Abreise – entspannt zum Flughafen</h2>
       <p class="route">Hotel → Roma Termini → Leonardo Express → Fiumicino</p>
       <p class="note">Frühstück und Check-out bis 11:00 Uhr. Gepäck möglichst im Hotel aufbewahren lassen. Danach nur Kaffee oder kleines Mittagessen in Hotel-/Bahnhofsnähe. Am Nachmittag Gepäck abholen, zum Bahnhof gehen und mit ausreichend Puffer den Leonardo Express nehmen. Spätestens 18:00 Uhr am Flughafen sein; Rückflug um 20:40 Uhr.</p>
