@@ -8,13 +8,13 @@
   "lang": "de",
   "icons": [
     {
-      "src": "./rom2027-icon.png",
+      "src": "./rom2027-icon.png.",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./rom2027-icon.png",
+      "src": "./rom2027-icon.png.",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
