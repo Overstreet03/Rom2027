@@ -258,12 +258,43 @@ footer{color:#71808B}
 #addWin::backdrop{background:#192d3db3}
 #addWin label{display:block;font-weight:650;font-size:14px;margin:14px 0}
 #addWin input,#addWin select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #bdc9ce;border-radius:9px;font-size:16px;background:white;color:#203849;box-sizing:border-box}
+#helfer{color:#243d50;font-size:15px}
+#helfer details{border-top:1px solid #dce5e7;padding:2px 0}
+#helfer summary{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:16px;font-weight:700;min-height:56px;list-style:none;padding:7px 0}
+#helfer summary::-webkit-details-marker{display:none}
+#helfer summary:after{content:'+';font-size:21px;color:#42677a}
+#helfer details[open] summary:after{content:'−'}
+#helfer summary small{margin-left:auto;text-align:right;font-size:12px;font-weight:550;color:#486270}
+#helfer summary i{font-style:normal;width:33px;text-align:center;border-radius:10px;line-height:33px;background:#eff3f3}
+#helfer .inside{padding-bottom:14px}
+#helfer button,#helfer input,#helfer select,#helfer .go{font:inherit;font-size:16px;border:1px solid #b7cbd4;padding:10px;border-radius:11px;min-height:44px;background:white;color:#243d50;min-width:0;max-width:100%}
+#helfer button,#helfer .go{font-weight:650;font-size:14px;cursor:pointer;text-decoration:none;background:#294a62;color:white;border:0;display:inline-flex;align-items:center;justify-content:center}
+#helfer .line{display:flex;gap:8px;align-items:center;margin:8px 0;overflow-wrap:anywhere}
+#helfer .line>:first-child{flex:1;min-width:0}
+#helfer input:not([type=checkbox]),#helfer select{width:100%}
+#helfer input[type=checkbox]{width:21px;height:21px;min-height:21px;accent-color:#24685a;flex:none}
+#helfer .check{display:flex;align-items:center;gap:9px;min-height:42px}
+#helfer .check:has(:checked){color:#566a73;text-decoration:line-through}
+#helfer .muted,#helfer .erase{font-size:13px;color:#476374}
+#helfer .erase{background:#f8eee9;color:#883e2c}
+#helfer .box{padding:13px;border-radius:13px;background:#eef4f5;overflow-wrap:anywhere;margin:6px 0 10px}
+#helfer .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:9px 0}
+#helfer .phrase{padding:9px 0;border-bottom:1px solid #e4ebee}
+#helfer .phrase b{display:block;color:#175d61;font-size:17px}
+#helfer .danger{background:#a03227}
+#helfer progress{width:100%;accent-color:#28695f}
+#helfer h3{margin:14px 0 6px;font-size:16px}
+#helfer a:not(.go){color:#23576f}
+#helfer .big{font-size:23px;font-weight:750}
+#helfer .big.warn,#storeErr{color:#a03227}
+#helfer button:disabled{opacity:.6}
+nav{gap:4px;padding-inline:6px;justify-content:safe center}nav a{padding:10px clamp(5px,1.8vw,14px)}nav a[href="#hilfe"]{color:#982e1c;background:#ffedea}@media(max-width:365px){nav a{padding-inline:4px;font-size:11px}}
 </style>
 </head>
 <body>
 <header><h1>🇮🇹 Rom 2027</h1><p>04.–10. Januar · Reise-App für unterwegs</p></header>
 <nav aria-label="Hauptnavigation">
-<a href="#start">⌂ Start</a><a href="#tage">📅 Tagesplan</a><a href="#mappe">🎟️ Mappe</a><a href="#reise">✈️ An-/Abreise</a>
+<a href="#start">Start</a><a href="#tage">Tage</a><a href="#mappe">Mappe</a><a href="#helfer">Reisehelfer</a><a href="#hotel">Hotel</a><a href="#hilfe" aria-label="Notfallhilfe">SOS</a>
 </nav>
 <main>
 <section id="start" class="card hero">
@@ -274,6 +305,20 @@ footer{color:#71808B}
     <a class="hero-cta" href="#tage">Unsere Reise entdecken&nbsp; →</a>
   </div>
 </section>
+<section class="card" id="helfer">
+<div class="section-kicker">Für unterwegs · Roma</div><h2>Reisehelfer</h2>
+<p id="storeErr" role="alert" hidden></p>
+<details id="hotel"><summary><i aria-hidden="true">🏨</i>Zurück zum Hotel<small id="hotelHint">Navigation</small></summary><div class="inside"><div class="box"><b>Leonardo Boutique Hotel Rome Termini</b><br>Via Marghera 47/A, 00185 Roma<p lang="it">Ci può portare al Leonardo Boutique Hotel Rome Termini, in Via Marghera 47/A, per favore?</p></div>
+<p>Route ab deinem Standort. Bei Bedarf in der Karten-App den Standort erlauben und das Verkehrsmittel wählen.</p>
+<div class="pair"><a class="go" href="https://maps.apple.com/?daddr=Leonardo%20Boutique%20Hotel%20Rome%20Termini%2C%20Via%20Marghera%2047%2FA%2C%2000185%20Roma%2C%20Italia">Apple Karten ↗</a><a class="go" href="https://www.google.com/maps/dir/?api=1&amp;destination=Leonardo%20Boutique%20Hotel%20Rome%20Termini%2C%20Via%20Marghera%2047%2FA%2C%2000185%20Roma%2C%20Italia">Google Maps ↗</a></div>
+<a href="tel:+3906492071">Rezeption · +39 06 492071</a></div></details>
+<details id="meteo"><summary><i aria-hidden="true">🌤️</i>Wetter in Rom<small id="meteoHint">Heute</small></summary><div class="inside"><div class="box" id="forecast" aria-live="polite">Wetter wird beim Öffnen abgerufen.</div><button id="refreshWX">Aktualisieren</button> <a class="muted" href="https://open-meteo.com/">Wetterdaten · Open-Meteo</a><p class="muted">Ort: Rom, Stadtzentrum. Für neue Daten ist Internet erforderlich.</p></div></details>
+<details id="pack"><summary><i aria-hidden="true">🧳</i>Packliste<small id="packHint"></small></summary><div class="inside"><progress id="ratio" aria-label="Gepackt"></progress><div id="packing"></div><form class="line" id="addPack"><input id="packName" aria-label="Eigener Eintrag" placeholder="Eigener Eintrag" maxlength="70" required><button>Hinzufügen</button></form><button id="clearPack" class="erase">Häkchen zurücksetzen</button></div></details>
+<details id="money"><summary><i aria-hidden="true">€</i>Reisebudget<small id="moneyHint">Euro</small></summary><div class="inside"><div class="box" id="totalX" aria-live="polite"></div><form id="limitForm"><label for="limitX">Gesamtbudget für euch beide (€)</label><div class="line"><input id="limitX" inputmode="decimal" placeholder="Betrag" required><button>Festlegen</button></div></form>
+<h3>Ausgabe eintragen</h3><form id="costForm"><label>Wofür?<input id="purposeX" placeholder="z. B. Mittagessen" maxlength="80" required></label><div class="pair"><label>Betrag (€)<input id="amountX" inputmode="decimal" placeholder="0,00" required></label><label>Tag<select id="dayX"><option>Vor der Reise</option><option>04.01.</option><option>05.01.</option><option>06.01.</option><option>07.01.</option><option>08.01.</option><option>09.01.</option><option>10.01.</option></select></label></div><button>Ausgabe speichern</button></form><p id="costErr" role="alert"></p><div id="costList"></div><p class="muted">Nur selbst eingetragene Beträge zählen. Keine automatische Übernahme von Buchungen.</p></div></details>
+<details id="italiano"><summary><i aria-hidden="true">🇮🇹</i>Sprachhilfe<small id="italianoHint">Zum Vorzeigen</small></summary><div class="inside"><h3>Unterwegs</h3><div class="phrase">Wo ist der Eingang?<b lang="it">Dov’è l’ingresso?</b></div><div class="phrase">Wo ist die nächste Haltestelle?<b lang="it">Dov’è la fermata più vicina?</b></div><div class="phrase">Zwei Fahrkarten nach Fiumicino, bitte.<b lang="it">Due biglietti per Fiumicino, per favore.</b></div><div class="phrase">Gibt es einen Aufzug?<b lang="it">C’è un ascensore?</b></div><div class="phrase">Wo können wir uns hinsetzen?<b lang="it">Dove possiamo sederci?</b></div><div class="phrase">Wo ist die Toilette?<b lang="it">Dov’è il bagno?</b></div><h3>Museum & Hotel</h3><div class="phrase">Wir haben eine Führung auf Deutsch gebucht.<b lang="it">Abbiamo prenotato una visita guidata in tedesco.</b></div><div class="phrase">Wo ist der Schalter für Führungen?<b lang="it">Dov’è lo sportello delle visite guidate?</b></div><div class="phrase">Können wir das Gepäck hier lassen?<b lang="it">Possiamo lasciare qui i bagagli?</b></div><h3>Im Restaurant</h3><div class="phrase">Einen Tisch für zwei, bitte.<b lang="it">Un tavolo per due, per favore.</b></div><div class="phrase">Die Rechnung, bitte.<b lang="it">Il conto, per favore.</b></div><div class="phrase">Können wir mit Karte zahlen?<b lang="it">Possiamo pagare con la carta?</b></div><h3>Im Notfall</h3><div class="phrase">Bitte rufen Sie einen Krankenwagen!<b lang="it">Chiami un’ambulanza, per favore!</b></div><div class="phrase">Ich brauche Hilfe.<b lang="it">Ho bisogno di aiuto.</b></div><div class="phrase">Wo ist die nächste Apotheke?<b lang="it">Dov’è la farmacia più vicina?</b></div></div></details>
+<details id="hilfe"><summary><i aria-hidden="true">🆘</i>Notfallhilfe<small id="hilfeHint">112</small></summary><div class="inside"><a class="go danger" href="tel:112">112 · Notruf anrufen</a><p>Für akute Notfälle in Italien: Polizei, Feuerwehr oder Rettungsdienst. Kostenlos. Zuerst den genauen Standort nennen.</p><div class="box" lang="it"><b>Ho bisogno di aiuto. Mi trovo qui:</b><br>Ich brauche Hilfe. Ich bin hier …<br><br><b>Serve un’ambulanza.</b><br>Wir brauchen einen Krankenwagen.</div><p>Hotel · Via Marghera 47/A, Roma<br><a href="tel:+3906492071">Rezeption anrufen · +39 06 492071</a></p><a class="muted" href="https://europa.eu/youreurope/citizens/travel/security-and-emergencies/emergency/index_de.htm">EU-Informationen zum Notruf</a></div></details>
+<p class="muted">Packliste und Budget bleiben auf diesem Gerät. Sie werden beim Löschen der Website-Daten entfernt.</p></section>
 <section class="card" aria-label="Reiseüberblick">
   <div class="section-kicker">Reise auf einen Blick</div>
   <div class="trip-facts">
@@ -564,5 +609,75 @@ if('serviceWorker' in navigator){
   if(reg.active&&await (await caches.open('rom2027-shell-1')).match(new URL('./',location.href).href))offline.textContent='✓ App für Offline-Start gespeichert · Karten benötigen Internet';
  }).catch(()=>{offline.textContent='Offline-Start nicht verfügbar. Bitte bei Internetverbindung neu laden.'});
 }
+})();
+</script><script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+function make(tag,txt,cls=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function erase(label,fn){const b=make('button','Löschen','erase');b.setAttribute('aria-label',label+' löschen');b.onclick=()=>{if(confirm('„'+label+'“ löschen?'))fn()};return b}
+function warning(){const w=$('storeErr');w.hidden=false;w.textContent='Speichern derzeit nicht möglich. Änderungen bleiben eventuell nur bis zum Schließen erhalten.'}
+const base='rom2027.helfer.1.';
+function read(key){try{return JSON.parse(localStorage.getItem(base+key))}catch{warning();return null}}
+function write(key,value){try{localStorage.setItem(base+key,JSON.stringify(value))}catch{warning()}}
+const groups={'Dokumente & Geld':['Ausweise','Bordkarten offline prüfen','Vatikan-Voucher','Hotelbestätigung in Mail','Versicherungskarten','Zahlungskarte und Bargeld'],'Kleidung & Alltag':['Bequeme Schuhe','Warme Jacke und Schal','Regenschutz','Kleidung für Kirchenbesuche','Kulturbeutel','Persönliche Medikamente'],'Technik':['iPhones und Ladekabel','Powerbank','Kopfhörer']};
+let bag=read('bag')||{done:[],extra:[]},ledger=read('ledger')||{limit:0,items:[]};
+function pack(){
+ const list=$('packing');list.replaceChildren();let count=0,done=0;
+ for(const [name,items] of Object.entries({...groups,'Eigene Einträge':bag.extra})){
+ if(!items.length)continue;list.append(make('h3',name));
+ items.forEach((txt,i)=>{
+ const id=name+':'+txt,wrap=make('div','','line'),lab=make('label','','check'),box=make('input','');
+ box.type='checkbox';box.checked=bag.done.includes(id);count++;if(box.checked)done++;
+ box.onchange=()=>{bag.done=bag.done.filter(k=>k!==id);if(box.checked)bag.done.push(id);write('bag',bag);pack()};
+ lab.append(box,make('span',txt));wrap.append(lab);
+ if(items===bag.extra)wrap.append(erase(txt,()=>{items.splice(i,1);bag.done=bag.done.filter(k=>k!==id);write('bag',bag);pack()}));
+ list.append(wrap)
+ })}
+ $('ratio').max=count;$('ratio').value=done;$('packHint').textContent=done+' / '+count
+}
+$('addPack').onsubmit=e=>{e.preventDefault();const input=$('packName'),v=input.value.trim();if(!v||bag.extra.includes(v))return;bag.extra.push(v);write('bag',bag);input.value='';pack()};
+$('clearPack').onclick=()=>{if(confirm('Alle Häkchen entfernen? Eigene Einträge bleiben erhalten.')){bag.done=[];write('bag',bag);pack()}};
+const eur=n=>(n/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+function cents(s){s=s.trim().replace(',','.');return /^\d{1,7}(\.\d{1,2})?$/.test(s)?Math.round(Number(s)*100):0}
+function budget(){
+ const sum=ledger.items.reduce((v,r)=>v+r.value,0),rest=ledger.limit-sum,list=$('costList');
+ const headline=ledger.limit?(rest<0?'Über Budget: ':'Übrig: ')+eur(Math.abs(rest)):eur(sum)+' ausgegeben';
+ $('moneyHint').textContent=ledger.limit?eur(rest):eur(sum);
+ $('totalX').replaceChildren(make('div',headline,'big'+(ledger.limit&&rest<0?' warn':'')),make('div',ledger.limit?eur(sum)+' von '+eur(ledger.limit)+' ausgegeben':'Noch kein Budget festgelegt','muted'));
+ list.replaceChildren();
+ ledger.items.forEach((item,i)=>{const line=make('div','','line'),title=make('div',item.name);title.append(make('div',item.day,'muted'));line.append(title,make('b',eur(item.value)),erase(item.name,()=>{ledger.items.splice(i,1);write('ledger',ledger);budget()}));list.prepend(line)})
+}
+function amount(id){const n=cents($(id).value);$(id).setCustomValidity(n?'':'Bitte einen positiven Betrag eingeben, z. B. 12,50.');$(id).reportValidity();return n}
+for(const id of ['amountX','limitX'])$(id).oninput=()=>$(id).setCustomValidity('');
+$('limitForm').onsubmit=e=>{e.preventDefault();const n=amount('limitX');if(n){ledger.limit=n;write('ledger',ledger);budget();$('limitX').value=''}};
+$('costForm').onsubmit=e=>{e.preventDefault();const value=amount('amountX'),name=$('purposeX').value.trim();if(!name||!value)return;ledger.items.push({name,value,day:$('dayX').value});write('ledger',ledger);$('amountX').value='';$('purposeX').value='';budget()};
+pack();budget();
+const rome='Europe/Rome',today=new Date().toLocaleDateString('sv-SE',{timeZone:rome});
+if(/^2027-01-(0[4-9]|10)$/.test(today))$('dayX').value=today.slice(8)+'.01.';
+const weatherName=c=>c===0?'Klar':c<=2?'Heiter bis wolkig':c===3?'Bedeckt':c<=48?'Nebel':c<=57?'Nieselregen':c<=67?'Regen':c<=77?'Schnee':c<=82?'Schauer':c<=86?'Schneeschauer':'Gewitter';
+function weatherView(data,old){
+ const area=$('forecast');area.replaceChildren();
+ if(!data){area.textContent='Wetter nicht abrufbar. Bitte später erneut versuchen.';return}
+ const {current:c,daily:d}=data;
+ const temp=Math.round(c.temperature_2m)+' °C';
+ $('meteoHint').textContent=old?'Gespeichert':temp;
+ area.append(make('div',temp+' · '+weatherName(c.weather_code),'big'),make('p',(old?'Gespeicherte Daten · ':'Stand · ')+c.time.slice(8,10)+'.'+c.time.slice(5,7)+'. · '+c.time.slice(11,16)+' Uhr in Rom','muted'));
+ d.time.forEach((date,i)=>{const label=new Date(date+'T12:00:00Z').toLocaleDateString('de-DE',{timeZone:rome,weekday:'short',day:'2-digit',month:'2-digit'});area.append(make('div',label+' · '+Math.round(d.temperature_2m_min[i])+'–'+Math.round(d.temperature_2m_max[i])+' °C · '+(d.precipitation_probability_max[i]??'–')+' % Regen','phrase'))})
+}
+let busy=false;
+async function weather(){
+ if(busy)return;busy=true;$('refreshWX').disabled=true;
+ const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
+ try{
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.9028&longitude=12.4964&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=3&timezone=Europe%2FRome',{signal:ctrl.signal,referrerPolicy:'no-referrer',cache:'no-store'});
+ if(!r.ok)throw Error();const data=await r.json();weatherView(data,false);write('weather',data)
+ }catch{weatherView(read('weather'),true)}finally{clearTimeout(timer);busy=false;$('refreshWX').disabled=false}
+}
+$('meteo').ontoggle=()=>{if($('meteo').open)weather()};
+$('refreshWX').onclick=weather;
+function jump(){const id=location.hash.slice(1);if(['hotel','pack','meteo','italiano','hilfe','money'].includes(id)){$(id).open=true;$(id).scrollIntoView()}}
+window.addEventListener('hashchange',jump);jump();
+document.querySelectorAll('a[href="#hotel"],a[href="#hilfe"]').forEach(a=>a.addEventListener('click',()=>{$(a.hash.slice(1)).open=true}));
 })();
 </script></body></html>
