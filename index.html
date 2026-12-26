@@ -239,12 +239,31 @@ footer{color:#71808B}
 .restaurant-links a{display:inline-block;text-decoration:none;background:#EDF3F6;border:1px solid #DCE5EA;border-radius:9px;padding:7px 10px;color:#294B63;font-size:11px;font-weight:800}
 .restaurant-links a:first-child{background:#294B63;color:white;border-color:#294B63}
 
+#mappe{scroll-margin-top:155px}
+#mappe,#addWin{overflow-wrap:anywhere}
+#offline,.dayDocs,#notice{font-size:14px;color:var(--blue);font-weight:650}
+#mappe button,#addWin button,.docOpen,.dayDocs a{font:inherit;font-weight:650;font-size:14px;cursor:pointer;border:none;background:#294c60;color:white;border-radius:12px;padding:12px 14px;text-decoration:none;display:inline-block}
+.dayDocs a,#mappe .plain,#addWin .plain{background:#e8eff1;color:#24475b}
+.dayDocs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#mappe button:disabled,#addWin button:disabled{opacity:.55}
+.walletActions,.docRow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.walletActions a{font-size:14px;color:var(--blue)}
+.docRow{border-top:1px solid #d5dad9;padding:12px 0}
+.docRow>div{flex:1;min-width:120px}
+.docRow details{width:100%}
+#mappe details{font-size:14px;color:var(--blue);margin-top:5px}
+#mappe summary{cursor:pointer;padding:6px 0}
+#mappe .remove,#docError{color:#982e1c;background:#fff2eb}
+#addWin{width:min(92vw,420px);border:0;border-radius:20px;padding:22px;max-height:85dvh;overflow:auto;background:#fffdf9;color:var(--navy)}
+#addWin::backdrop{background:#192d3db3}
+#addWin label{display:block;font-weight:650;font-size:14px;margin:14px 0}
+#addWin input,#addWin select{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #bdc9ce;border-radius:9px;font-size:16px;background:white;color:#203849;box-sizing:border-box}
 </style>
 </head>
 <body>
 <header><h1>🇮🇹 Rom 2027</h1><p>04.–10. Januar · Reise-App für unterwegs</p></header>
 <nav aria-label="Hauptnavigation">
-<a href="#start">⌂ Start</a><a href="#tage">📅 Tagesplan</a><a href="#buchung">🎟️ Tickets</a><a href="#reise">✈️ An-/Abreise</a>
+<a href="#start">⌂ Start</a><a href="#tage">📅 Tagesplan</a><a href="#mappe">🎟️ Mappe</a><a href="#reise">✈️ An-/Abreise</a>
 </nav>
 <main>
 <section id="start" class="card hero">
@@ -266,12 +285,31 @@ footer{color:#71808B}
   <p class="welcome-copy">Diese Reise ist bewusst entspannt geplant: kurze Etappen, Sitzpausen und die Möglichkeit, Wege jederzeit mit Bus oder Taxi abzukürzen.</p>
   <div class="quick-links">
     <a class="quick-link" href="#tage">📅 Tagesplan<span>Alle sieben Reisetage</span></a>
-    <a class="quick-link" href="#buchung">🎟️ Tickets<span>Treffpunkt &amp; Tickets</span></a>
+    <a class="quick-link" href="#mappe">🎟️ Reisemappe<span>Tickets &amp; Dokumente</span></a>
     <a class="quick-link" href="#reise">✈️ An- &amp; Abreise<span>Flughafen und Hotel</span></a>
     <a class="quick-link" href="#tage">🗺️ Routen<span>Karten und Wege</span></a>
   </div>
   <p class="small" style="margin-top:15px">Hinweis zur Tagesplanung: höchstens 10 km Gehstrecke pro Tag einschließlich Pausen – ausdrücklich eine Obergrenze, kein Ziel. Via Appia Antica, Galleria Borghese und Petersdom-Kuppel sind nicht Teil des Programms.</p>
 </section>
+<section class="card" id="mappe">
+<div class="section-kicker">04.–10. Januar · Auf diesem Gerät</div>
+<h2>Meine Reisemappe</h2>
+<p class="small">PDFs und Bilder bleiben im Speicher dieser App. Kein Upload, keine Synchronisierung. Wer die App auf diesem Gerät öffnet, kann sie sehen. Originale bitte behalten.</p>
+<p id="offline" role="status">Offline-Zugriff wird geprüft …</p>
+<div class="walletActions"><button id="addDoc" disabled>+ Dokument hinzufügen</button><a href="#buchung">Treffpunkt &amp; Tickets →</a></div>
+<p role="status" id="notice"></p>
+<div id="docList"></div>
+<details><summary>So speicherst du ein Ticket</summary><p>In Mail den Anhang öffnen → Teilen → In Dateien sichern. Dann hier „Dokument hinzufügen“ wählen. Vor der Reise im Flugmodus testen. Zum Ersetzen oder Löschen die Details am Dokument öffnen.</p><p>Diese Mappe gehört zu diesem Browser bzw. Home-Bildschirm-Symbol. Beim Löschen der Website-Daten, im Privatmodus oder bei Speicherknappheit können die Kopien verloren gehen. Keine Ausweis- oder Zahlungskopien speichern.</p></details>
+</section>
+<dialog id="addWin"><form id="docForm">
+<h2>Dokument hinzufügen</h2>
+<label>Reisetag<select id="docDay"></select></label>
+<label>Beschreibung<input id="docTitle" required maxlength="80" placeholder="z. B. Bordkarte Petra"></label>
+<label>PDF oder Bild auswählen<input type="file" id="docFile" required accept=".pdf,image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"></label>
+<p class="small">Maximal 25 MB · Nur auf diesem Gerät</p>
+<p id="docError" role="alert"></p>
+<div class="walletActions"><button type="submit" id="saveDoc">Speichern</button><button type="button" class="plain" id="cancelDoc">Abbrechen</button></div>
+</form></dialog>
 <section id="tage">
   <div class="day-picker">
     <div class="section-kicker">Auf einen Blick</div>
@@ -290,6 +328,7 @@ footer{color:#71808B}
   <h2>📅 Tagesrouten im Detail</h2>
 <article class="day" id="tag-04-01">
       <div class="date">Mo 04.01.</div><h2>Ankommen &amp; Erholung</h2>
+<div class="dayDocs"></div>
       <p class="route">Flughafen Fiumicino → Roma Termini → Hotel · optional Santa Maria Maggiore</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Ankunft · 08:00</b><span>Fiumicino → Termini → Hotel</span></div><div class="flow-step rest"><b>Erholung</b><span>Gepäck abgeben, frühstücken und ausruhen</span></div><div class="flow-step optional"><b>Optional</b><span>Santa Maria Maggiore nur bei guter Tagesform</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode train">🚆 Zug</span><b>Fiumicino</b><span>Leonardo Express</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode walk">🚶 kurzer Fußweg</span><b>Roma Termini → Hotel</b><span>ca. 450 m · danach Erholung</span></div><div class="leg optional-leg"><span class="leg-mode optional-mode">Optional zu Fuß</span><b>Hotel → Santa Maria Maggiore</b><span>nur bei guter Tagesform</span></div></div>
@@ -307,6 +346,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-05-01">
       <div class="date">Di 05.01.</div><h2>Antikes Rom – Forum Romanum</h2>
+<div class="dayDocs"></div>
       <p class="route">Kolosseum (Außenansicht) → Forum Romanum (Innenbesichtigung)</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Vormittag</b><span>Zum Kolosseum; Außenansicht</span></div><div class="flow-step"><b>Hauptbesichtigung</b><span>Forum Romanum in ruhigem Tempo</span></div><div class="flow-step rest"><b>Danach</b><span>Mittagessen, Sitzpause und zurück zum Hotel</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode transit">🚌 ÖPNV / Taxi</span><b>Hotel → Kolosseum</b><span>Anfahrt statt langer Fußstrecke</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode walk">🚶 zu Fuß</span><b>Kolosseum → Forum Romanum</b><span>Außenansicht, dann Forum-Besuch</span></div><div class="leg-arrow">↓</div><div class="leg rest-leg"><span class="leg-mode rest-mode">☕ Pause</span><b>Mittagessen und Rückfahrt</b><span>ÖPNV oder Taxi zurück zum Hotel</span></div></div>
@@ -325,6 +365,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-06-01">
       <div class="date">Mi 06.01.</div><h2>Engelsburg – ruhiger Feiertag</h2>
+<div class="dayDocs"></div>
       <p class="route">Engelsburg → Engelsbrücke → optional Café</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Vormittag</b><span>Engelsburg innen besichtigen</span></div><div class="flow-step rest"><b>Pause</b><span>Danach Café und Erholung</span></div><div class="flow-step optional"><b>Optional</b><span>Engelsbrücke und Piazza Navona nur wenn es gut passt</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode transit">🚌 ÖPNV / Taxi</span><b>Hotel → Engelsburg</b><span>Direkte Anfahrt</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode walk">🚶 kurze Etappe</span><b>Engelsburg → Engelsbrücke</b><span>Nur wenn es nach der Besichtigung passt</span></div><div class="leg-arrow">↓</div><div class="leg rest-leg"><span class="leg-mode rest-mode">☕ Pause</span><b>Café und Erholung</b><span>Piazza Navona optional; Rückfahrt mit ÖPNV/Taxi</span></div></div>
@@ -343,6 +384,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-07-01">
       <div class="date">Do 07.01.</div><h2>Vatikanische Museen &amp; Sixtinische Kapelle</h2>
+<div class="dayDocs"></div>
       <p class="route">Gebucht · Deutsche Führung um 14:30 Uhr</p>
       <div class="map-panel"><div><span class="map-kicker">14:00 Uhr · Einlass</span><b>Ingresso Musei Vaticani</b><span>Viale Vaticano, Rom · An der Vatikanmauer, nicht am Petersplatz.</span></div><a href="#vatikan-weg">Zum Eingang ↓</a></div>
       <div class="actions" id="vatikan-weg" style="scroll-margin-top:100px">
@@ -370,6 +412,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-08-01">
       <div class="date">Fr 08.01.</div><h2>Historisches Zentrum &amp; Pantheon innen</h2>
+<div class="dayDocs"></div>
       <p class="route">Piazza del Popolo → Spanische Treppe (unten) → Trevi-Brunnen → Pantheon (innen) → Piazza Navona → optional Campo de’ Fiori</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Start</b><span>Piazza del Popolo und Spanische Treppe von unten</span></div><div class="flow-step"><b>Besichtigungen</b><span>Trevi-Brunnen und Pantheon innen</span></div><div class="flow-step rest"><b>Pause &amp; Ausklang</b><span>Sitzpause; Piazza Navona und Campo de’ Fiori nach Tagesform</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode transit">🚌 ÖPNV / Taxi</span><b>Hotel → Piazza del Popolo</b><span>Startpunkt der Altstadtroute</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode walk">🚶 kurze Etappen</span><b>Spanische Treppe unten → Trevi-Brunnen → Pantheon</b><span>Bei Bedarf einzelne Abschnitte mit Bus/Taxi abkürzen</span></div><div class="leg-arrow">↓</div><div class="leg rest-leg"><span class="leg-mode rest-mode">☕ Pause</span><b>Piazza Navona</b><span>Campo de’ Fiori optional; Rückfahrt bei Bedarf per ÖPNV/Taxi</span></div></div>
@@ -389,6 +432,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-09-01">
       <div class="date">Sa 09.01.</div><h2>Jüdisches Viertel &amp; Trastevere</h2>
+<div class="dayDocs"></div>
       <p class="route">Portico d’Ottavia → Piazza Mattei → optional Tiberinsel → Piazza Santa Maria in Trastevere</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Vormittag</b><span>Jüdisches Viertel in kurzen Etappen</span></div><div class="flow-step rest"><b>Längere Pause</b><span>Mittagessen und Café; Kräfte sammeln</span></div><div class="flow-step optional"><b>Danach optional</b><span>Tiberinsel und Trastevere; bei Bedarf Bus oder Taxi</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode transit">🚌 ÖPNV / Taxi</span><b>Hotel → Portico d’Ottavia</b><span>Anfahrt ins Jüdische Viertel</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode walk">🚶 kurze Etappen</span><b>Portico d’Ottavia → Piazza Mattei</b><span>Ruhig durch das Viertel</span></div><div class="leg-arrow">↓</div><div class="leg optional-leg"><span class="leg-mode optional-mode">Optional zu Fuß</span><b>Tiberinsel → Trastevere</b><span>Bei Kniebeschwerden oder Müdigkeit Bus/Taxi nutzen</span></div><div class="leg rest-leg"><span class="leg-mode rest-mode">☕ Pause</span><b>Piazza Santa Maria</b><span>Längere Sitzpause und danach Rückfahrt</span></div></div>
@@ -408,6 +452,7 @@ footer{color:#71808B}
     </article>
 <article class="day" id="tag-10-01">
       <div class="date">So 10.01.</div><h2>Abreise – entspannt zum Flughafen</h2>
+<div class="dayDocs"></div>
       <p class="route">Hotel → Roma Termini → Leonardo Express → Fiumicino</p>
       <div class="day-flow" aria-label="Tagesablauf auf einen Blick"><div class="flow-step"><b>Morgen</b><span>Frühstück und Check-out bis 11:00 Uhr</span></div><div class="flow-step rest"><b>Mittag &amp; Pause</b><span>Gepäck im Hotel lassen; Kaffee oder kleine Mahlzeit</span></div><div class="flow-step"><b>Abreise</b><span>Gepäck abholen; spätestens 18:00 Uhr am Flughafen</span></div></div>
       <div class="route-legs" aria-label="Wege zwischen den Stationen"><div class="leg"><span class="leg-mode walk">🚶 kurzer Fußweg</span><b>Hotel → Roma Termini</b><span>Gepäck abholen und zum Bahnhof</span></div><div class="leg-arrow">↓</div><div class="leg"><span class="leg-mode train">🚆 Zug</span><b>Leonardo Express</b><span>Roma Termini → Fiumicino</span></div><div class="leg-arrow">↓</div><div class="leg rest-leg"><span class="leg-mode rest-mode">🕕 Zeitpuffer</span><b>Spätestens 18:00 Uhr am Flughafen</b><span>Rückflug um 20:40 Uhr</span></div></div>
@@ -424,7 +469,7 @@ footer{color:#71808B}
 </div>
     </article>
 </section>
-<section id="buchung" class="card"><h2>🎟️ Tickets &amp; Treffpunkt</h2>
+<section id="buchung" class="card"><h2>🎟️ Tickets &amp; Treffpunkt</h2><a class="res" href="#mappe">Meine Reisemappe öffnen →</a>
 <a class="res" href="#tag-07-01"><b>07.01. · Vatikanführung gebucht</b><span>14:00 Uhr am Eingang · Karten &amp; Treffpunkt →</span></a>
 <p class="small">Alle weiteren Tickets vor Ort kaufen. Öffnungszeiten und Verfügbarkeit am Besuchstag prüfen.</p>
 <p>05.01. · Forum Romanum innen, Kolosseum nur von außen<br>06.01. · Engelsburg<br>08.01. · Pantheon<br>04. und 10.01. · Leonardo Express</p></section>
@@ -436,4 +481,88 @@ footer{color:#71808B}
 <div class="info small"><b>Hinweis:</b> Die Kartenlinks öffnen Google Maps bzw. Apple Karten. Für aktuelle Navigation, Verkehr und ÖPNV-Verbindungen wird eine Internetverbindung benötigt.</div>
 </main>
 <footer>Rom-Reise 04.–10.01.2027 · persönliche Reise-App</footer>
-</body></html>
+<script>
+(()=>{
+'use strict';
+const el=id=>document.getElementById(id);
+const names=['Hinflug','Forum Romanum','Engelsburg','Vatikanische Museen','Pantheon','Trastevere','Rückflug'];
+const dates=names.map((_,i)=>String(i+4).padStart(2,'0')+'.01.');
+const day=el('docDay'),title=el('docTitle'),picker=el('docFile'),modal=el('addWin'),notice=el('notice'),save=el('saveDoc');
+const slots=Array.from(document.querySelectorAll('.dayDocs'));
+let db,editing,urls=[];
+function node(tag,text,cls=''){
+ const e=document.createElement(tag);e.textContent=text;e.className=cls;return e;
+}
+function action(text,fn,cls='plain'){
+ const b=node('button',text,cls);b.type='button';b.onclick=fn;return b;
+}
+function edit(i,item){
+ editing=item;el('docForm').reset();el('docError').textContent='';
+ day.value=String(i);title.value=item?item.title:names[i];
+ modal.querySelector('h2').textContent=item?'Dokument ersetzen':'Dokument hinzufügen';
+ modal.showModal();
+}
+dates.forEach((date,i)=>day.add(new Option(date+' · '+names[i],String(i))));
+day.onchange=()=>{if(names.includes(title.value)||!title.value)title.value=names[+day.value]};
+el('cancelDoc').onclick=()=>modal.close();
+el('addDoc').onclick=()=>edit(3);
+function access(method,value){
+ return new Promise((ok,fail)=>{
+ const tx=db.transaction('docs',method==='getAll'?'readonly':'readwrite');
+ const store=tx.objectStore('docs');
+ const req=method==='getAll'?store.getAll():store[method](value);
+ tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error);
+ });
+}
+function link(text,url){
+ const a=node('a',text,'docOpen');a.href=url;a.target='_blank';a.rel='noopener';return a;
+}
+async function render(){
+ const all=await access('getAll');all.sort((a,b)=>a.day-b.day);
+ const list=el('docList');list.replaceChildren();
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ slots.forEach((box,i)=>box.replaceChildren(action('+ Dokument für '+dates[i],()=>edit(i))));
+ if(!all.length)list.append(node('p','Noch keine Dokumente. Für den Vatikan ist der 7. Januar vorausgewählt.','small'));
+ for(const item of all){
+  const u=URL.createObjectURL(new Blob([item.data],{type:item.type}));urls.push(u);
+  const row=node('div','','docRow'),desc=node('div',''),more=node('details','');
+  desc.append(node('strong',item.title),node('div',dates[item.day]+' · '+item.type.split('/')[1].toUpperCase(),'small'));
+  more.append(node('summary','Ersetzen oder löschen'),action('Ersetzen',()=>edit(item.day,item)),action('Löschen',async()=>{
+   if(!confirm('„'+item.title+'“ aus dieser Reisemappe löschen? Die Originaldatei bleibt erhalten.'))return;
+   try{await access('delete',item.id);await render();notice.textContent='Lokale Kopie gelöscht.'}catch{notice.textContent='Löschen fehlgeschlagen.'}
+  },'remove'));
+  row.append(desc,link('Öffnen ↗',u),more);list.append(row);
+  slots[item.day].prepend(link('🎟 '+item.title+' ↗',u));
+ }
+}
+el('docForm').onsubmit=async e=>{
+ e.preventDefault();const f=picker.files[0];save.disabled=true;
+ try{
+  if(!title.value.trim())throw Error('Bitte eine Beschreibung angeben.');
+  if(!f||!f.size||f.size>25*1024*1024)throw Error('Bitte eine Datei bis 25 MB wählen.');
+  const data=await f.arrayBuffer(),bytes=new Uint8Array(data,0,Math.min(16,data.byteLength)),sig=String.fromCharCode(...bytes);
+  const type=sig.startsWith('%PDF-')?'application/pdf':sig.startsWith('\xff\xd8\xff')?'image/jpeg':sig.startsWith('\x89PNG\r\n\x1a\n')?'image/png':sig.startsWith('RIFF')&&sig.slice(8,12)==='WEBP'?'image/webp':/^ftyp(heic|heix|mif1|hevc)/.test(sig.slice(4))?'image/heic':'';
+  if(!type)throw Error('Bitte ein PDF, JPEG, PNG, WebP oder HEIC wählen.');
+  const item={title:title.value.trim(),day:+day.value,type,data};
+  if(editing)item.id=editing.id;
+  await access('put',item);modal.close();picker.value='';await render();notice.textContent='Auf diesem Gerät gespeichert. Bitte einmal öffnen und prüfen.';
+ }catch(err){el('docError').textContent=err.name==='Error'?err.message:'Speichern fehlgeschlagen. Bitte freien Speicher prüfen.'}
+ finally{save.disabled=false}
+};
+function unavailable(){notice.textContent='Lokaler Speicher nicht verfügbar. Bitte die App außerhalb des Privatmodus öffnen.'}
+try{
+ const req=indexedDB.open('Rom2027-Reisemappe',1);
+ req.onupgradeneeded=()=>req.result.createObjectStore('docs',{keyPath:'id',autoIncrement:true});
+ req.onerror=unavailable;
+ req.onsuccess=async()=>{db=req.result;try{await render();el('addDoc').disabled=false}catch{unavailable()}};
+}catch{unavailable()}
+window.addEventListener('pageshow',e=>{if(e.persisted&&db)render().catch(unavailable)});
+const offline=el('offline');
+offline.textContent='Offline-Start noch nicht bestätigt. Bitte Originale behalten.';
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./rom-offline.js').then(()=>navigator.serviceWorker.ready).then(async reg=>{
+  if(reg.active&&await (await caches.open('rom2027-shell-1')).match(new URL('./',location.href).href))offline.textContent='✓ App für Offline-Start gespeichert · Karten benötigen Internet';
+ }).catch(()=>{offline.textContent='Offline-Start nicht verfügbar. Bitte bei Internetverbindung neu laden.'});
+}
+})();
+</script></body></html>
